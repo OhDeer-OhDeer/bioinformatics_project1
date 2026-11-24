@@ -1,4 +1,3 @@
-import globals
 
 # break every database protein into overlapping k-mers and construct mapping
 # key = kmer, value = set of proteins that contain that kmer

@@ -1,16 +1,15 @@
-import globals
 import smith_waterman
 from timeit import default_timer as timer
 
 
 # Run full smith-waterman search on all database sequences
-def run():
+def run(query, db):
     start = timer()
 
     aln_list = []
-    for s in globals.seq_db:
+    for s in db:
         # Append        optimal alignment    of the query   against sequence s
-        aln_list.append(smith_waterman.align(globals.query, s))
+        aln_list.append(smith_waterman.align(query, s))
     aln_list.sort(key = lambda x: x.score, reverse=True)
 
     for a in aln_list:

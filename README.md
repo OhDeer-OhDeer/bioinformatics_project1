@@ -13,12 +13,11 @@ bioinformatics_project1/
 │
 ├── accelerated_search.py  # run accelerated search
 ├── exhaustive_search.py   # run exhaustive search
-├── globals.py             # contains protein database
 ├── kmer.py                # methods to break query into k-mers and count shared k-mers
-├── project_runner.py      # file to run all the experiments
+├── project_runner.py      # file to parse protein database and queries and run all the experiments
 └── smith_waterman.py      # Smith-Waterman algorithm code
 ```
 
 ## How to run this project
-1. Ensure `globals.py` contains the dataset you want to search
+1. Make sure all necessary packages are installed in your environment
 2. run `project_runner.py`. It will produce figures and printed results to the console

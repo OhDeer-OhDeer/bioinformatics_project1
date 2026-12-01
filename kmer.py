@@ -13,7 +13,9 @@ def build_kmer_index(seq_db, k):
     return d
 
 # Break the query into k-mers, count shared k-mers for each database protein,
-# and retain the top N candidate proteins
+#   and retain the top N candidate proteins.
+# Returns a list of the top N candidates, and the number of total candidates
+#   (number of db seq's that shared at least one k-mer with the query)
 def retrieve_candidates(query, index, k, N):
     # For each unique kmer in query, add seq to list
     query_kmer_list = []
@@ -23,7 +25,6 @@ def retrieve_candidates(query, index, k, N):
         # for now, it doesn't.
         if kmer not in query_kmer_list:
             query_kmer_list.append(kmer)
-
 
      # Count shared kmers for each database protein
     scores = {}
@@ -47,7 +48,8 @@ def retrieve_candidates(query, index, k, N):
 
     # select top N
     candidates = []
+    num_candidates = len(sorted_candidates)
     for seq, score in sorted_candidates[:N]:
         candidates.append(seq)
 
-    return candidates
+    return candidates, num_candidates

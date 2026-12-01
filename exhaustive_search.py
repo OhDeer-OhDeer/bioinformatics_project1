@@ -10,12 +10,12 @@ def run(query, db):
     for s in db:
         # Append        optimal alignment    of the query   against sequence s
         aln_list.append(smith_waterman.align(query, s))
-    aln_list.sort(key = lambda x: x.score, reverse=True)
-
+    aln_list.sort(key = lambda x: x.score, reverse=False)
+    """
     for a in aln_list:
         print("\nalignment of " + a.seq1[1:] + " and " + a.seq2[1:])
         smith_waterman.print_alignment(a)
-
+    """
     end = timer()
     print("time is " + str(end - start))
 

@@ -22,11 +22,11 @@ def run(k, N, query, db):
     total_score = 0
 
     for a in aln_list:
-        print("\nalignment of " + a.seq1[1:] + " and " + a.seq2[1:])
-        smith_waterman.print_alignment(a)
+        #print("\nalignment of " + a.seq1[1:] + " and " + a.seq2[1:])
+        #smith_waterman.print_alignment(a)
         total_score += a.score
 
     end = timer()
-    print("time is " + str(end - start))
+    #print("time is " + str(end - start))
 
     return end - start, num_candidates, total_score/N

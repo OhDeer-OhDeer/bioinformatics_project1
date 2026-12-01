@@ -4,6 +4,8 @@ import accelerated_search
 import matplotlib.pyplot as plt
 from Bio import SeqIO # install biopython with pip install biopython
 
+plt.rcParams.update({'font.size': 30})
+
 # mini example
 mini_query = "HEAGAWGHEE"
 mini_db = ["PAWHEAE", "HEAGAWGHEE", "HEAGAWGHDE", "LLLVLLLAAA", "HEAGTWGHEE"]
@@ -40,48 +42,66 @@ for query in queries:
 print("")
 print("Running accelerated search on k = 2, 3, 4, 5")
 
-runtimes = []
-cnd_counts = []
-scores = []
+plt.rcParams.update({'font.size': 30})
 
 #TODO: run on both databases
-k_vals = [2, 3, 4, 5]
-for k in k_vals:
-    print("\nk=" + str(k))
-    # set N, subject to change
-    runtime, candidates, score = accelerated_search.run(k, 10, query, db1000)
-    runtimes.append(runtime)
-    cnd_counts.append(candidates)
-    scores.append(score)
-# Plot k vs runtime
-plt.plot(k_vals, runtimes)
-plt.show()
-# Plot k vs number of candidate sequences
-plt.plot(k_vals, cnd_counts)
-plt.show()
-# Plot k vs retrieval performance
-plt.plot(k_vals, scores)
-plt.show()
+for db in [db1000, db5000]:
+    runtimes = []
+    cnd_counts = []
+    scores = []
 
-# Returns scores as good as 4 or 5
-opt_k = 3
+    k_vals = [2, 3, 4, 5]
+    for k in k_vals:
+        print("\nk=" + str(k))
+        # set N, subject to change
+        runtime, candidates, score = accelerated_search.run(k, 5, query, db)
+        runtimes.append(runtime)
+        cnd_counts.append(candidates)
+        scores.append(score)
+    # Plot k vs runtime
+    plt.subplot(221)
+    plt.plot(k_vals, runtimes, linewidth=1)
+    plt.axis((2, 5, 0, 2.5))
+    plt.xlabel("k")
+    plt.ylabel("runtime (seconds)")
+    plt.title("Runtime vs k", fontsize=40)
+    # Plot k vs number of candidate sequences
+    plt.subplot(222)
+    plt.plot(k_vals, cnd_counts, linewidth=1.5)
+    plt.axis((2, 5, 0, 6000))
+    plt.xlabel("k")
+    plt.ylabel("number of candidates")
+    plt.title("Number of Candidate Sequences vs k", fontsize=40)
+    # Plot k vs retrieval performance
+    plt.subplot(223)
+    plt.plot(k_vals, scores, linewidth=2)
+    plt.axis((2, 5, 0, 600))
+    plt.xlabel("k")
+    plt.ylabel("average score of top N=5 candidates")
+    plt.title("Retrieval Performance vs k", fontsize=40)
 
-print("")
-print("Accelerated search with varying N")
+    # Returns scores as good as 4 or 5
+    opt_k = 3
 
-#TODO: run on both databases
-scores = []
-N_vals = range(1, 21)
-for N in N_vals:
-    run_metrics = accelerated_search.run(opt_k, N, query, db1000)
-    scores.append(run_metrics[2]) # Just extract score information
-# Plot candidate set-size N vs retrieval performance
-plt.plot(N_vals, scores)
+    print("")
+    print("Accelerated search with varying N")
+
+    #TODO: run on both databases
+    scores = []
+    N_vals = range(1, 21)
+    for N in N_vals:
+        print("\nN=" + str(N))
+        run_metrics = accelerated_search.run(opt_k, N, query, db)
+        scores.append(run_metrics[2]) # Just extract score information
+    # Plot candidate set-size N vs retrieval performance
+    plt.subplot(224)
+    plt.plot(N_vals, scores, linewidth=3)
+    plt.axis((1, 20, 0, 600))
+    plt.xlabel("N")
+    plt.ylabel("average score of top N candidates")
+    plt.title("Retrieval Performance vs N", fontsize=40)
+
 plt.show()
 
 #TODO: required figures
-# Search runtime versus k.
-# Number of candidate sequences versus k.
-# Retrieval performance versus k.
-# Retrieval performance versus candidate-set size N.
 # At least one example of a final Smith-Waterman alignment for a retrieved protein

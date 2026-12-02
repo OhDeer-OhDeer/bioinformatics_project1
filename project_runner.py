@@ -65,7 +65,8 @@ for db_index in range(0, len(databases)):
         for i in range(0, len(queries)):
             query = queries[i]
             # set N, subject to change
-            runtime, candidates, score, aln_list = accelerated_search.run(k, 11, query, db)
+            runtime, candidates, aln_list = accelerated_search.run(k, 11, query, db)
+            score = 0 # TODO: UPDATE NOT TO USE SCORE
             total_runtime += runtime
             total_cnd_count += candidates
             total_score += score
@@ -146,6 +147,7 @@ for db_index in range(0, len(databases)):
             total_score += run_metrics[2] # Just extract score information
         scores.append(total_score / 4)
 
+    # TODO: USE OVERLAP RATHER THAN SCORE
     # Plot candidate set-size N vs retrieval performance
     plt.subplot(224)
     plt.plot(N_vals, scores, linewidth=4)

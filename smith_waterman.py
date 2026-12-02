@@ -24,6 +24,10 @@ class Alignment:
         self.seq2_end = end_indices[1]
         self.score = score
 
+    # Doesn't check if two sequences are equal, but rather compares their scores
+    def __eq__(self, other):
+        return self.score == other.score
+
 
 
 # ===== GLOBALS =====

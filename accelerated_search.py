@@ -29,4 +29,4 @@ def run(k, N, query, db):
     end = timer()
     #print("time is " + str(end - start))
 
-    return end - start, num_candidates, total_score/N
+    return end - start, num_candidates, total_score/N, aln_list

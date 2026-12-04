@@ -8,8 +8,10 @@ def build_kmer_index(seq_db, k):
         for i in range(0, len(seq) - k + 1):
             kmer = seq[i:i+k]
             if kmer not in d:
-                d[kmer] = []
-            d[kmer].append(seq)
+                d[kmer] = set() # use a set to make sure proteins aren't duplicated if kmers appear more than once
+
+            d[kmer].add(seq)
+
     return d
 
 # Break the query into k-mers, count shared k-mers for each database protein,
@@ -19,11 +21,12 @@ def build_kmer_index(seq_db, k):
 def retrieve_candidates(query, index, k, N):
     # For each unique kmer in query, add seq to list
     query_kmer_list = []
-    for i in range(0, len(query) - k):
+    seen = set()
+    for i in range(0, len(query) - k + 1): # make sure to include last kmer
         kmer = query[i:i + k]
-        # Unsure if we should double-count k-mers that show up multiple times;
-        # for now, it doesn't.
-        if kmer not in query_kmer_list:
+        # don't double count kmers
+        if kmer not in seen:
+            seen.add(kmer)
             query_kmer_list.append(kmer)
 
      # Count shared kmers for each database protein

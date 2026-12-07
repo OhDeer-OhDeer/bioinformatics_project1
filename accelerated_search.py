@@ -6,11 +6,11 @@ from timeit import default_timer as timer
 # needs a kmer index passed in
 def run(k, N, query, index, show_alignment):
 
-    #start = timer()
+    start = timer()
     
     candidate_ids, num_candidates = kmer.retrieve_candidates(query, index, k, N)
 
-    start = timer()
+    #start = timer()
     
     aln_list = []
     for s in candidate_ids:

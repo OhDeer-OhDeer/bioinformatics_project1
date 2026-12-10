@@ -43,11 +43,8 @@ def retrieve_candidates(query, index, k, N):
                 scores[seq] += 1
 
     # produce sorted list of tuples: (sequence, score) where score is num of shared kmers
-    sorted_candidates = sorted(
-        scores.items(), # get dict items as tuples
-        key=lambda x: x[1], # sort by score (second item)
-        reverse=True # highest to lowest
-    )
+    # sort by score then alphabetically so the same ordering is produced every time
+    sorted_candidates = sorted(scores.items(), key=lambda x: (-x[1], x[0]))
 
     # select top N
     candidates = []

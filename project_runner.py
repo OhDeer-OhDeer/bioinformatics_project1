@@ -121,7 +121,7 @@ for db_index in range(0, len(databases)):
     plt.xlabel("k")
     plt.ylabel("Runtime (seconds)")
     plt.title(f"Runtime of Accelerated Search vs k for {db_names[db_index]}")
-    plt.savefig(f"figures/k_vs_runtime_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"figures/k_vs_runtime_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
 
     # plot k vs speedup
     plt.figure()
@@ -130,7 +130,7 @@ for db_index in range(0, len(databases)):
     plt.xlabel("k")
     plt.ylabel("Speedup")
     plt.title(f"Speedup of Accelerated Search over Exhaustive Search for {db_names[db_index]}")
-    plt.savefig(f"figures/speedup_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"figures/speedup_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
    
         
     # Plot k vs number of candidate sequences
@@ -140,7 +140,7 @@ for db_index in range(0, len(databases)):
     plt.xlabel("k")
     plt.ylabel("Number of Candidates")
     plt.title(f"Number of Candidate Sequences vs k for {db_names[db_index]}")
-    plt.savefig(f"figures/k_vs_cands_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"figures/k_vs_cands_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
     
     # Plot k vs retrieval performance as measured by overlap with exhaustive
     plt.figure()
@@ -152,7 +152,7 @@ for db_index in range(0, len(databases)):
     plt.ylabel("% Overlap")
     plt.title(f"k vs Percent Overlap of Queries found by Accelerated \nSearch as compared with Exhaustive Search for {db_names[db_index]}")
     plt.legend()
-    plt.savefig(f"figures/overlap_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"figures/overlap_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
 
     print("")
     print("Accelerated search with varying N")
@@ -211,7 +211,7 @@ for db_index in range(0, len(databases)):
     plt.xlabel("N")
     plt.ylabel("Runtime (seconds)")
     plt.title(f"Runtime of Accelerated Search vs N for {db_names[db_index]}")
-    plt.savefig(f"figures/N_vs_runtime_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"figures/N_vs_runtime_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
     
     # Plot candidate set-size N vs retrieval performance
     plt.figure()
@@ -222,7 +222,7 @@ for db_index in range(0, len(databases)):
     plt.ylabel("% Overlap")
     plt.title(f"N vs Percent Overlap of Queries found by Accelerated \nSearch as compared with Exhaustive Search for {db_names[db_index]}")
     plt.legend()
-    plt.savefig(f"figures/overlap_vs_N_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"figures/overlap_vs_N_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
 
 
 print("")

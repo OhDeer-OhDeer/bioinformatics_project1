@@ -50,7 +50,7 @@ for db_index in range(0, len(databases)):
     print("Running accelerated search k vals")
     k_vals = [2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-    runtimes = []
+    retrieval_runtimes = []
     cnd_counts = []
     speedup = []
     # Tuples of overlap between top 1/5/10 seqs of accel. and exhaustive search overlaps[i] returns list of such tuples for queries[i]
@@ -63,7 +63,7 @@ for db_index in range(0, len(databases)):
     for k in k_vals:
         print("\nk=" + str(k))
         # calculate averages across four queries
-        total_runtime = 0
+        total_runtime_retrieval = 0
         total_cnd_count = 0
         
         overlaps_1 = 0
@@ -79,8 +79,9 @@ for db_index in range(0, len(databases)):
         for i in range(0, len(queries)):
             query = queries[i]
 
-            runtime, candidates, aln_list = accelerated_search.run(k, opt_n, query, index, False)
-            total_runtime += runtime
+            aln_rt, retrieval_rt, candidates, aln_list = (
+                accelerated_search.run(k, opt_n, query, index, False))
+            total_runtime_retrieval += retrieval_rt
             total_cnd_count += candidates
 
             # Count overlap between top scores. Doesn't distinguish between
@@ -104,24 +105,24 @@ for db_index in range(0, len(databases)):
             # for j in range(0, 10):
             #     smith_waterman.print_alignment(aln_list[j])
             
-        total_acc_time = (total_runtime + index_time) / NUM_QUERIES
-        runtimes.append(total_runtime / NUM_QUERIES)
+        total_acc_time = (total_runtime_retrieval + index_time) / NUM_QUERIES
+        retrieval_runtimes.append(total_runtime_retrieval / NUM_QUERIES)
         speedup.append(avg_exhaust_runtimes[db_index] / total_acc_time)
         cnd_counts.append(total_cnd_count / NUM_QUERIES)
         overlap_percents_1.append(overlaps_1 / (NUM_QUERIES * 0.01))
         overlap_percents_5.append(overlaps_5 / (NUM_QUERIES * 0.01 * 5))
         overlap_percents_10.append(overlaps_10 / (NUM_QUERIES * 0.01 * 10))
 
-    print("runtimes:", runtimes)
+    print("retrieval runtimes:", retrieval_runtimes)
 
    # Plot k vs runtime
     plt.figure()
-    plt.plot(k_vals, runtimes, '-o')
+    plt.plot(k_vals, retrieval_runtimes, '-o')
     plt.xticks(k_vals)
     plt.xlabel("k")
     plt.ylabel("Runtime (seconds)")
-    plt.title(f"Runtime of Accelerated Search vs k for {db_names[db_index]}")
-    plt.savefig(f"figures/k_vs_runtime_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
+    plt.title(f"Runtime of Accelerated Search Retrieval vs k for {db_names[db_index]}")
+    plt.savefig(f"figures/k_vs_runtime_retrieval_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
 
     # plot k vs speedup
     plt.figure()
@@ -129,8 +130,8 @@ for db_index in range(0, len(databases)):
     plt.xticks(k_vals)
     plt.xlabel("k")
     plt.ylabel("Speedup")
-    plt.title(f"Speedup of Accelerated Search over Exhaustive Search for {db_names[db_index]}")
-    plt.savefig(f"figures/speedup_{db_names[db_index]}_griffin.png", dpi=300, bbox_inches="tight")
+    plt.title(f"Speedup of Accelerated Search Retrieval over Exhaustive Search for {db_names[db_index]}")
+    plt.savefig(f"figures/speedup_retrieval_{db_names[db_index]}.png", dpi=300, bbox_inches="tight")
    
         
     # Plot k vs number of candidate sequences
@@ -183,8 +184,9 @@ for db_index in range(0, len(databases)):
         for i in range(0, len(queries)):
             query = queries[i]
 
-            runtime, candidates, aln_list = accelerated_search.run(opt_k, N, query, index_opt_k, False)
-            total_runtime += runtime
+            aln_rt, retrieval_rt, candidates, aln_list = accelerated_search.run(
+                opt_k, N, query, index_opt_k, False)
+            total_runtime += aln_rt + retrieval_rt
             total_cnd_count += candidates
 
             # top 1

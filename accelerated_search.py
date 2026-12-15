@@ -10,6 +10,7 @@ def run(k, N, query, index, show_alignment):
     
     candidate_ids, num_candidates = kmer.retrieve_candidates(query, index, k, N)
 
+    retrieval_end = timer()
     #start = timer()
     
     aln_list = []
@@ -18,7 +19,7 @@ def run(k, N, query, index, show_alignment):
     
     aln_list.sort(key = lambda x: x.score, reverse=True)
 
-    end = timer()
+    total_end = timer()
 
     total_score = 0
     for a in aln_list:
@@ -30,4 +31,4 @@ def run(k, N, query, index, show_alignment):
         smith_waterman.print_alignment(a)
 
 
-    return end - start, num_candidates, aln_list #, total_score
+    return total_end - retrieval_end, retrieval_end - start, num_candidates, aln_list #, total_score
